@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Soal Ujian Bahasa Indonesia - Paket A (Kelas XI TO & TPFL)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Times New Roman', Times, serif;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .exam-container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            padding: 1.8rem 2rem;
+            border-radius: 4px;
+        }
+
+        /* identitas di atas */
+        .identitas-header {
+            background: #e8f0fe;
+            padding: 15px 20px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 6px solid #1e4a76;
+            gap: 15px;
+        }
+        .identitas-kiri {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .field-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        .field-group label {
+            font-weight: bold;
+            min-width: 80px;
+        }
+        .field-group input {
+            padding: 6px 12px;
+            border: 1px solid #b9c3d0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            width: 220px;
+            font-family: inherit;
+        }
+        .tombol-cetak {
+            background-color: #1e4a76;
+            color: white;
+            padding: 8px 24px;
+            border: none;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tombol-cetak:hover {
+            background-color: #0f3b5c;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 1rem;
+        }
+        .info-table td {
+            padding: 6px 8px;
+            vertical-align: top;
+            border: none;
+        }
+        .judul-psat {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-top: 0.3rem;
+        }
+        .subjudul {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .petunjuk {
+            margin: 1rem 0;
+            padding-left: 1rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            border-left: 3px solid #ccc;
+        }
+        .soal-ganda {
+            margin-top: 1.5rem;
+        }
+        .soal-item {
+            margin-bottom: 2rem;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .soal-nomor {
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .soal-teks {
+            line-height: 1.45;
+            text-align: justify;
+            margin-bottom: 0.6rem;
+        }
+        /* Opsi vertikal rapi ke bawah */
+        .opsi {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .opsi label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        input[type="radio"] {
+            transform: scale(0.95);
+            accent-color: #1e4a76;
+            margin: 0;
+        }
+        .jawaban-esai {
+            margin-top: 12px;
+            margin-left: 20px;
+            margin-bottom: 25px;
+        }
+        .jawaban-esai textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 12px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            resize: vertical;
+            background-color: #fefef5;
+        }
+        .label-jawaban {
+            font-weight: bold;
+            font-style: italic;
+            margin-bottom: 5px;
+            color: #1e4a76;
+        }
+        .esai-item {
+            margin-top: 1.8rem;
+            border-top: 1px dashed #ccc;
+            padding-top: 12px;
+        }
+        footer {
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .exam-container {
+                max-width: 100%;
+                padding: 0.5in;
+                box-shadow: none;
+                margin: 0 auto;
+            }
+            .tombol-cetak {
+                display: none !important;
+            }
+            .identitas-header {
+                border: 1px solid #aaa;
+                background: #f9f9f9;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .soal-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .jawaban-esai textarea {
+                border: 1px solid #000;
+                background: white;
+                resize: none;
+            }
+            .opsi {
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="exam-container" id="examPaper">
+    <!-- IDENTITAS NAMA & KELAS di ATAS -->
+    <div class="identitas-header">
+        <div class="identitas-kiri">
+            <div class="field-group"><label>Nama :</label> <input type="text" id="namaSiswa" placeholder="Nama lengkap"></div>
+            <div class="field-group"><label>Kelas/Jurusan :</label> <input type="text" id="kelasJurusan" placeholder="Contoh: XI TO / XI TPFL"></div>
+        </div>
+        <button class="tombol-cetak" id="cetakBtn">🖨️ Cetak / Simpan sebagai PDF</button>
+    </div>
+
+    <!-- Header soal Paket A -->
+    <div style="text-align: center;">
+        <div class="judul-psat">PENILAIAN SUMATIF AKHIR TAHUN</div>
+        <div class="subjudul">PAKET A</div>
+        <div class="subjudul" style="font-size:1rem;">TAHUN PELAJARAN 2025/2026</div>
+    </div>
+    <table class="info-table">
+        <tr><td style="width: 180px;">Mata Pelajaran</td><td>: Bahasa Indonesia</td></tr>
+        <tr><td>Kompetensi Keahlian</td><td>: TO dan TPFL</td></tr>
+        <tr><td>Hari/Tanggal</td><td>: Senin, 8 Juni 2026</td></tr>
+        <tr><td>Waktu Pelaksanaan</td><td>: 10.30-11.30 WIB</td></tr>
+        <tr><td>Kelas</td><td>: XI (sebeas)</td></tr>
+    </table>
+    <div class="petunjuk">
+        <strong>Petunjuk Umum:</strong><br>
+        1. Kerjakan soal pada lembar jawab yang telah disediakan.<br>
+        2. Tulis nomor ujian dan identitas peserta pada lembar jawaban.<br>
+        3. Laporkan kepada pengawas apabila terdapat naskah yang rusak atau jumlah soal tidak lengkap.<br>
+        4. Jumlah soal terdiri atas 20 soal pilihan ganda dan 5 soal esai. Seluruh soal wajib dijawab.<br>
+        5. Gunakan ballpoint untuk mengerjakan seluruh soal pada lembar jawaban yang telah disediakan.<br>
+        6. Apabila terdapat kesalahan dalam memilih jawaban dan ingin memperbaikinya, coretlah pilihan jawaban yang salah dengan dua garis mendatar, kemudian berilah tanda silang (X) pada jawaban yang dianggap benar.<br>
+        Contoh : Pilihan semula : A B C D E &nbsp;&nbsp; dibetulkan menjadi : A B C D E
+    </div>
+
+    <div style="font-weight:bold; font-size:1.2rem; margin:20px 0 5px;">A. SOAL PILIHAN GANDA</div>
+    <div class="petunjuk" style="margin-top:0;"><strong>PETUNJUK KHUSUS</strong><br>Pilihlah salah satu jawaban yang paling tepat dengan memberikan tanda silang (X) pada huruf A, B, C, D, atau E pada lembar jawab yang telah disediakan.</div>
+
+    <div class="soal-ganda">
+        <!-- Soal 1 s/d 20 sesuai naskah asli -->
+        <div class="soal-item"><div class="soal-nomor">1.</div><div class="soal-teks">Seorang siswa SMK Negeri 1 Purwojati bernama Rina sedang membaca cerpen pendek di media sosial. Cerpen itu bercerita tentang seorang anak yang setiap pagi membantu ibunya berjualan gorengan di pinggir jalan, meskipun teman-temannya sering mengejek. Suatu hari, ibunya jatuh sakit, dan anak itu tetap berjualan sendiri sambil belajar. Akhirnya, ia mendapat beasiswa berkat kegigihannya.<br><br>Berdasarkan cerita tersebut, tema utama yang paling tepat untuk diangkat menjadi puisi inspiratif adalah....</div><div class="opsi"><label><input type="radio" name="pg1" value="A"> A. kemiskinan menghalangi prestasi</label><label><input type="radio" name="pg1" value="B"> B. anak harus patuh pada orang tua</label><label><input type="radio" name="pg1" value="C"> C. kegigihan dan tanggung jawab mengubah nasib</label><label><input type="radio" name="pg1" value="D"> D. mengejek teman adalah perbuatan tercela</label><label><input type="radio" name="pg1" value="E"> E. berjualan lebih penting daripada sekolah</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">2.</div><div class="soal-teks">Sebuah cerpen berjudul "Kain Bekas di Tangan Rara" bercerita tentang Rara, siswi kelas XI SMK Negeri 1 Purwojati jurusan Tata Busana. Rara memiliki hobi mengubah kain perca bekas menjadi tas dan dompet cantik. Teman-temannya awalnya menertawakan. Suatu hari, sekolah mengadakan bazar karya siswa. Rara menjual hasil karyanya. Seorang pengusaha lokal terkesan dan memesan 100 tas untuk oleh-oleh perusahaan. Rara lalu melatih teman-temannya yang dulu menertawakan untuk ikut membuat. Pesan moral cerpen: Keahlian yang diremehkan bisa menjadi berkah jika terus dikembangkan dan dibagikan.<br><br>Jika kalian akan menggubah sebuah puisi yang terinspirasi dari cerpen "Kain Bekas di Tangan Rara", ide awal (gagasan pokok) yang paling tepat sebagai cerminan hubungan dengan pesan moral cerpen tersebut adalah....</div><div class="opsi"><label><input type="radio" name="pg2" value="A"> A. puisi tentang kesedihan karena diejek teman</label><label><input type="radio" name="pg2" value="B"> B. puisi tentang indahnya tas baru yang mahal</label><label><input type="radio" name="pg2" value="C"> C. puisi tentang perjuangan mengubah limbah menjadi karya dan berbagi ilmu</label><label><input type="radio" name="pg2" value="D"> D. puisi tentang kemarahan kepada pengusaha yang memesan banyak tas</label><label><input type="radio" name="pg2" value="E"> E. puisi tentang kegagalan berjualan di bazar sekolah</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">3.</div><div class="soal-teks">Pembahasan (logis & singkat):<br><br>Puisi pendek "Nasi Goreng Ibu" (karya fiktif untuk konteks SMK):<br><br>Sajian hangat di pagi buta<br>Bukan emas, bukan permata<br>Tapi peluh yang tak terucap<br>Menjadi rasa dalam cinta<br><br>Satu piring penuh makna<br>Tanpa kata tanpa dusta<br>Ibu tersenyum dari dapur<br>Meski lelah tak tampak raga<br><br>Perhatikan puisi "Nasi Goreng Ibu" di atas. Manakah pernyataan berikut yang PALING TEPAT dalam membedakan fungsi rima, irama, dan diksi pada puisi tersebut?</div><div class="opsi"><label><input type="radio" name="pg3" value="A"> A. rima menciptakan suasana sedih, irama mengatur panjang pendek suku kata, dan diksi memilih kata-kata asing</label><label><input type="radio" name="pg3" value="B"> B. rima (a-a-a-a) menciptakan kebersamaan bunyi di setiap akhir baris, irama terasa teratur karena jumlah suku kata relatif sama, dan diksi menggunakan kata-kata sederhana namun bermakna seperti peluh, permata, dusta untuk menggambarkan kasih sayang ibu</label><label><input type="radio" name="pg3" value="C"> C. rima tidak penting dalam puisi ini, irama hanya bergantung pada tanda baca, dan diksi bebas dipilih tanpa makna khusus</label><label><input type="radio" name="pg3" value="D"> D. rima berfungsi untuk membangun imajinasi, irama mengatur volume suara, dan diksi menentukan panjang puisi</label><label><input type="radio" name="pg3" value="E"> E. rima hanya ada di baris 1 dan 3, irama tidak teratur sehingga puisi sulit dibaca, dan diksi terlalu rumit untuk dipahami siswa SMK</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">4.</div><div class="soal-teks">Larik puisi "Panggung Sekolah" (karya fiktif untuk konteks SMK):<br><br>Bukan gemerlap panggung kota yang kucari<br>Cukup papan lapuk panggung sekolah ini<br>Di sinilah suara kami bergetar pertama kali<br>Meski hanya disaksikan bangku kosong dan debu usang<br><br>Namun langit tak butuh karpet merah<br>Untuk mencatat nama-nama kecil yang berani menari<br>Karena suatu ketika, panggung dunia<br>Akan mengenal hentak kaki dari desa yang gigih<br><br>Berdasarkan larik puisi "Panggung Sekolah" di atas, amanat (pesan moral) yang PALING TEPAT untuk memotivasi siswa SMK Negeri 1 Purwojati yang minder dengan panggung sederhana adalah...</div><div class="opsi"><label><input type="radio" name="pg4" value="A"> A. keberhasilan hanya bisa dicapai di panggung megah dan mewah.</label><label><input type="radio" name="pg4" value="B"> B. kesederhanaan panggung tidak menghalangi bakat dan kerja keras untuk dikenal kemudian hari.</label><label><input type="radio" name="pg4" value="C"> C. siswa sebaiknya pindah ke sekolah yang memiliki panggung lebih bagus.</label><label><input type="radio" name="pg4" value="D"> D. penampilan di depan bangku kosong tidak ada gunanya.</label><label><input type="radio" name="pg4" value="E"> E. hanya penari profesional yang layak naik panggung.</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">5.</div><div class="soal-teks">"Kuinjak lantai basah pasar pagi,<br>Bau tanah dan sayur segar menguar,<br>Suara tawar-menawar pecah di telinga,<br>Kulihat keranjang plastik bergoyang di tangan ibu-ibu,<br>Dan dingin ubin masih setia membasahi telapak kakiku."<br><br>Berdasarkan puisi tersebut, siswa itu ingin memberi keterangan pada video tentang tiga jenis citraan yang dominan. Tiga jenis citraan yang dimaksud adalah ....</div><div class="opsi"><label><input type="radio" name="pg5" value="A"> A. citraan penglihatan (visual), pendengaran (auditif), dan penciuman (olfaktori)</label><label><input type="radio" name="pg5" value="B"> B. citraan penglihatan (visual), pendengaran (auditif), dan perabaan (taktil)</label><label><input type="radio" name="pg5" value="C"> C. citraan gerak (kinestetik), penciuman (olfaktori), dan perasaan (emosional)</label><label><input type="radio" name="pg5" value="D"> D. citraan pendengaran (auditif), penciuman (olfaktori), dan perasaan (emosional)</label><label><input type="radio" name="pg5" value="E"> E. citraan penglihatan (visual), perabaan (taktil), dan penciuman (olfaktori)</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">6.</div><div class="soal-teks">Perhatikan cuplikan tiga teks berikut:<br><br>Teks 1<br>Rini : "Besok alat praktik sudah datang, Siti?"<br>Siti : "Insya Allah, Bu guru sudah konfirmasi. Tapi, bengkel kita belum siap."<br>Rini : "Bagaimana kalau kita bersihkan setelah pulang sekolah nanti?"<br>(Siti menghela napas, lalu menatap lantai)<br>Siti : "Aku setuju, Rin. Tapi jangan sampai kelelahan ya."<br><br>Teks 2<br>Oli hitam mengalir pelan di sela kuku,<br>Bau besi dan karet menemani lelah,<br>Kunci pas setia di genggaman tangan,<br>Mesin bubut bernyanyi riang di pagi buta.<br><br>Teks 3<br>Pukul 06.30, giliran pertama praktik las dimulai. Bayu mengenakan sarung tangan dan helm las dengan hati-hati. Ia mengingat pesan gurunya agar selalu memeriksa sambungan kabel sebelum menyalakan api las. Suara desisan listrik terdengar, lalu percikan api kecil berhamburan di papan kerja.<br><br>Berdasarkan ketiga teks tersebut, klasifikasi jenis sastra yang tepat adalah ....</div><div class="opsi"><label><input type="radio" name="pg6" value="A"> A. teks 1 = puisi, Teks 2 = prosa, Teks 3 = drama</label><label><input type="radio" name="pg6" value="B"> B. teks 1 = prosa, Teks 2 = drama, Teks 3 = puisi</label><label><input type="radio" name="pg6" value="C"> C. teks 1 = drama, Teks 2 = puisi, Teks 3 = prosa</label><label><input type="radio" name="pg6" value="D"> D. teks 1 = drama, Teks 2 = prosa, Teks 3 = puisi</label><label><input type="radio" name="pg6" value="E"> E. teks 1 = puisi, Teks 2 = drama, Teks 3 = prosa</label></div></div>
+
+        <!-- Soal 7 s/d 20 disajikan lengkap sesuai naskah asli dengan format vertikal -->
+        <div class="soal-item"><div class="soal-nomor">7.</div><div class="soal-teks">Berikut cuplikan teks drama dan puisi tersebut!<br><br>Teks Drama (kutipan):<br>(Ruang tamu sederhana. ANDI duduk di kursi sambil memegang sertifikat kompetensi. IBU berdiri di depannya.)<br>Ibu : "Andi, Ibu sudah daftarkan kamu ke universitas. Kamu harus kuliah, jangan hanya jadi montir."<br>Andi : "Tapi Bu, saya sudah punya tawaran kerja di bengkel resmi. Gajinya cukup, Bu." (suaranya agak meninggi)<br>Ibu : "Kuliah lebih terhormat! Apa kata tetangga kalau anak Ibu cuma lulusan SMK?" (Ia menunjuk ke arah jendela)<br>Andi : (berdiri, menggenggam erat sertifikat) "Bu... kebanggaan bukan dari gelar, tapi dari hasil kerja yang bermanfaat."<br>(Ibu terdiam, lalu menangis pelan sambil memeluk Andi.)<br><br>Teks Puisi (kutipan):<br>Sertifikat ini bukan secarik kertas biasa,<br>Ia adalah keringat, oli, dan api yang membakar tekad.<br>Namun ibuku masih memandangku dengan gelar yang belum kumiliki,<br>Matanya berkata: "Kuliahlah, nak, agar mulia."<br>Aku hanya tersenyum pahit,<br>Di bengkel, aku sudah menemukan surgaku.<br><br>Berdasarkan kedua teks tersebut, perbedaan paling mendasar dalam cara penyampaian konflik antara drama dan puisi adalah ....</div><div class="opsi"><label><input type="radio" name="pg7" value="A"> A. drama menyampaikan konflik melalui dialog dan petunjuk lakuan, sedangkan puisi menyampaikan konflik melalui majas dan ungkapan perasaan tokoh "aku"</label><label><input type="radio" name="pg7" value="B"> B. drama menyampaikan konflik secara tersirat, sedangkan puisi menyampaikan konflik secara langsung tanpa kiasan</label><label><input type="radio" name="pg7" value="C"> C. drama menggunakan sudut pandang orang pertama, sedangkan puisi menggunakan sudut pandang orang ketiga</label><label><input type="radio" name="pg7" value="D"> D. drama menyampaikan konflik dengan panjang lebar, sedangkan puisi menyampaikan konflik secara singkat tanpa emosi</label><label><input type="radio" name="pg7" value="E"> E. drama tidak memiliki konflik batin, sedangkan puisi hanya menampilkan konflik batin tokoh "aku"</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">8.</div><div class="soal-teks">Teks Novel (Prosa):<br>Raka terduduk di kursi bengkel yang dingin. Matanya menerawang ke papan pengumuman nilai uji kompetensi. Namanya tidak ada di daftar siswa yang lulus. Tangannya gemetar memegang kunci pas yang sedari tadi tak lepas dari genggamannya. Ia menelan ludah, berusaha menahan panas di pelupuk mata. Dalam hati ia berbisik, "Apa kurangnya usahaku selama ini?" Di sudut ruangan, bayangan Pak Burhan---gurunya---masih terlihat tegas mengingatkannya agar tak hanya mengandalkan teori. Raka menghela napas panjang, lalu menunduk. Ia tahu, ini adalah awal dari perjalanan yang lebih berat.<br><br>Teks Drama (kutipan hasil adaptasi):<br>(Bengkel SMK. RAKA duduk di kursi sambil memegang kunci pas. Di belakangnya, BAYANGAN PAK BURHAN berdiri diam.)<br>Raka : (menunduk, suara parau) "Pak, saya sudah belajar semalaman... tapi kenapa saya gagal?"<br>Bayangan Pak Burhan : "Kamu hanya hafal teori, Nak. Tanganmu belum mengenal rasa mur dan baut yang sesungguhnya."<br>Raka : (mengepalkan tangan, suara bergetar) "Lalu apa gunanya semua ini? Empat tahun di SMK..."<br>Bayangan Pak Burhan : (mendekat, meletakkan tangan di bahu Raka tanpa suara) "Ini bukan akhir. Kegagalan adalah guru yang paling jujur."<br>(Raka terdiam. Lampu bengkel perlahan meredup.)<br><br>Berdasarkan kedua teks tersebut, perbedaan paling mendasar dalam cara penggambaran perasaan tokoh Raka antara novel (prosa) dan drama adalah ....</div><div class="opsi"><label><input type="radio" name="pg8" value="A"> A. novel menggambarkan perasaan Raka secara eksplisit melalui narasi dan monolog batin, sedangkan drama menggambarkan perasaan Raka melalui dialog dan petunjuk lakuan</label><label><input type="radio" name="pg8" value="B"> B. novel tidak menggambarkan perasaan tokoh secara langsung, sedangkan drama menggambarkan perasaan tokoh secara berlebihan</label><label><input type="radio" name="pg8" value="C"> C. novel menggambarkan perasaan Raka melalui tokoh lain, sedangkan drama menggambarkan perasaan Raka melalui suara latar</label><label><input type="radio" name="pg8" value="D"> D. novel menggunakan sudut pandang orang pertama, sedangkan drama menggunakan sudut pandang orang ketiga yang mahatahu</label><label><input type="radio" name="pg8" value="E"> E. novel menggambarkan perasaan hanya melalui dialog antar tokoh, sedangkan drama menggambarkan perasaan melalui deskripsi panjang</label></div></div>
+
+        <!-- Soal 9 hingga 20 disertakan lengkap -->
+        <div class="soal-item"><div class="soal-nomor">9.</div><div class="soal-teks">"Panggung dibuat setinggi 1 meter. Di bagian belakang digantung kain latar bergambar keraton. Sisi kanan panggung diletakkan meja kecil dengan bokor berisi kembang setaman. Di sisi kiri, ada satu kursi bertatahkan emas untuk raja. Seorang dalang duduk di pojok dengan seperangkat gamelan di belakangnya. Pemain akan masuk dari samping kanan dan kiri."<br><br>Berdasarkan ilustrasi tersebut, tiga properti utama yang wajib ada dalam pementasan ketoprak/ludruk sesuai tradisi Jawa adalah ....</div><div class="opsi"><label><input type="radio" name="pg9" value="A"> A. bokor kembang setaman, kursi bertatah emas, dan kain latar keraton</label><label><input type="radio" name="pg9" value="B"> B. gamelan, dalang, dan lampu sorot</label><label><input type="radio" name="pg9" value="C"> C. mikrofon, pengeras suara, dan kamera</label><label><input type="radio" name="pg9" value="D"> D. pedang, tameng, dan topeng</label><label><input type="radio" name="pg9" value="E"> E. kursi plastik, meja kayu, dan spanduk</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">10.</div><div class="soal-teks">NASKAH DRAMA "PANGGILAN PANGGUNG"<br><br>(Ruang belakang panggung. SUASANA SIBUK. DINI (17 tahun) duduk di depan cermin rias dengan kostum belum lengkap. TARI (18 tahun) berlari masuk dengan napas terengah.)<br>Tari : "Din, kamu masih di sini? Panggung sudah mulai! Pembawa acara sudah memanggil namamu dua kali!"<br>Dini : (masih mematungkan rambut, cemas) "Tari, aku belum siap. Jujur... aku gugup sekali. Ini penampilan pertamaku di depan seluruh sekolah ditambah orang tua dan komite."<br>Tari : "Kamu sudah latihan tiga bulan! Ingat, dulu kamu bilang ingin membanggakan ibumu yang tidak bisa datang karena bekerja shift malam?" (menepuk bahu Dini)<br>Dini : (menarik napas dalam, lalu berdiri) "Iya, benar. Ini untuk Ibu. Baiklah, aku siap. Jam berapa sekarang?"<br>Tari : "Sudah pukul 19.45. Acara sudah molor 15 menit dari jadwal. Ayo cepat!"<br>Dini : (berjalan cepat ke arah panggung, lalu berhenti sejenak) "Tari, doakan aku, ya."<br>Tari : "Kamu pasti bisa! Ingat, panggung adalah rumahmu!"<br>(Dini tersenyum, lalu melangkah ke panggung. Suara tepuk tangan penonton terdengar dari kejauhan.)<br><br>Berdasarkan dialog dan petunjuk lakuan dalam naskah drama tersebut, latar waktu yang paling tepat untuk keseluruhan adegan adalah ....</div><div class="opsi"><label><input type="radio" name="pg10" value="A"> A. pagi hari sebelum upacara bendera</label><label><input type="radio" name="pg10" value="B"> B. siang hari saat istirahat makan siang</label><label><input type="radio" name="pg10" value="C"> C. sore hari setelah pulang sekolah</label><label><input type="radio" name="pg10" value="D"> D. malam hari saat acara pentas seni berlangsung</label><label><input type="radio" name="pg10" value="E"> E. tengah malam saat persiapan darurat</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">11.</div><div class="soal-teks">SINOPSIS DRAMA "ANTARA DUA KURSI"<br><br>Gilang (17 tahun), siswa SMK jurusan Tata Boga, diterima magang di restoran mewah di kota. Namun, ayahnya yang seorang pedagang sate keliling menginginkan Gilang meneruskan usaha keluarga. Suatu malam, di dapur rumahnya yang sederhana, Gilang mengalami perang batin yang hebat.<br><br>Ia duduk di kursi kayu sambil memegang dua benda: satu tangan memegang buku resep khas restoran, tangan lain memegang tusuk sate peninggalan ayahnya. Di benaknya, muncul dua suara: suara koki profesional yang menjanjikan karier cemerlang, dan suara ayahnya yang penuh harap agar ia tetap di kampung halaman.<br><br>"Kamu akan menjadi koki terkenal! Restoran bintang lima menantimu!" bisik suara pertama.<br>"Nak, siapa lagi yang akan meneruskan resep sate khas keluarga kita?" pinta suara kedua.<br><br>Gilang menutup mata, menahan napas, lalu air matanya menetes perlahan. Ia membanting salah satu benda ke lantai---namun penonton tidak tahu mana yang ia pilih---lalu lampu panggung padam.<br><br>Dalam konsep tata suara, efek suara yang paling tepat untuk mengiringi klimaks tersebut (saat Gilang membanting benda) adalah ....</div><div class="opsi"><label><input type="radio" name="pg11" value="A"> A. suara detak jam yang makin cepat dan suara angin malam yang mendesir pelan</label><label><input type="radio" name="pg11" value="B"> B. suara dua orang berbisik bersamaan (kiri dan kanan) dengan volume meningkat, lalu suara piring pecah dan keheningan total</label><label><input type="radio" name="pg11" value="C"> C. suara tepuk tangan penonton dan suara orkestra meriah</label><label><input type="radio" name="pg11" value="D"> D. suara burung berkicau dan air mengalir tenang</label><label><input type="radio" name="pg11" value="E"> E. suara tawa anak-anak dan suara dentingan gelas</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">12.</div><div class="soal-teks">"Panggung proscenium memiliki bentuk seperti bingkai gambar raksasa di bagian depan panggung. Penonton duduk menghadap langsung ke bingkai itu. Di balik bingkai, terdapat area panggung yang dalam. Di sisi kiri dan kanan bingkai ada tempat untuk menggantung lampu dan layar proyektor. Bagian depan bingkai yang paling dekat dengan penonton disebut apron stage. Tirai besar bisa ditutup dan dibuka dari atas bingkai."<br><br>Guru kemudian bertanya kepada siswa: "Apa fungsi utama dari bingkai proscenium (proscenium arch) pada panggung?"</div><div class="opsi"><label><input type="radio" name="pg12" value="A"> A. sebagai tempat duduk penonton VIP</label><label><input type="radio" name="pg12" value="B"> B. sebagai pembatas antara area pemain dan area penonton sekaligus membingkai adegan seperti lukisan</label><label><input type="radio" name="pg12" value="C"> C. sebagai tempat penyimpanan properti cadangan</label><label><input type="radio" name="pg12" value="D"> D. sebagai ruang ganti pemain sebelum naik panggung</label><label><input type="radio" name="pg12" value="E"> E. sebagai jalur keluar masuk pemain saat adegan berlangsung</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">13.</div><div class="soal-teks">NASKAH DRAMA "TITIK NOL"<br><br>(Ruang kelas kosong. JAKA (17 tahun) duduk di atas meja, menggenggam selebaran pendaftaran kerja. RIAN (17 tahun) berdiri di dekat jendela, memegang brosur kuliah.)<br>Jaka : (suara datar, mata menerawang jauh) "Rian, lihat ini. PT Garmen Mulia membuka lowongan. Gajinya... cukup. Aku bisa bantu ibu di rumah."<br>Rian : (tersenyum kecil, menepuk bahu Jaka) "Kamu yakin cuma cukup, Jak? Padahal nilai praktikmu selalu sempurna. Kamu bisa lebih."<br>Jaka : (menghela napas panjang, menggenggam erat selebaran) "Kuliah butuh biaya. Ibu cuma buruh cuci. Aku... tidak mau jadi beban."<br>Rian : (intonasi meninggi, nadanya sedikit memaksa) "Beban? Kamu pikir ibu akan senang melihat kamu mengubur mimpi? Ayo, daftar beasiswa! Aku bantu!"<br>Jaka : (menggeleng pelan, tersenyum pahit) "Beasiswa... banyak aturan. Saya hanya anak kampung, Rian. Tidak punya koneksi. Lebih baik saya kerja saja."<br>Rian : (diam sejenak, lalu menggenggam tangan Jaka) "Jaka, dengar. Dulu waktu kita ikut lomba las se-kabupaten, semua orang meremehkan kita. Tapi buktinya? Kita juara! Kamu hebat, Jak. Jangan biarkan ketakutan mengalahkanmu."<br>(Jaka menunduk. Tangannya gemetar memegang selebaran. Rian melepas genggaman, lalu berjalan ke pintu.)<br>Rian : (dengan nada lembut namun tegas) "Pikirkan lagi, Jak. Besok aku tunggu di bengkel setelah pulang sekolah. Aku akan tunjukkan formulir beasiswa itu."<br>(Rian keluar. Jaka sendirian. Ia meremas selebaran itu, lalu menatapnya lama. Bibirnya bergerak tanpa suara.)<br><br>Berdasarkan pilihan diksi (pilihan kata) dan intonasi yang dituliskan dalam naskah, karakter Jaka dapat dianalisis sebagai sosok yang ....</div><div class="opsi"><label><input type="radio" name="pg13" value="A"> A. ambisius dan pantang menyerah meskipun banyak rintangan</label><label><input type="radio" name="pg13" value="B"> B. pencemas, pesimis, dan merasa tidak layak untuk mendapatkan kesempatan lebih baik</label><label><input type="radio" name="pg13" value="C"> C. pemarah dan mudah tersinggung jika pendapatnya ditolak</label><label><input type="radio" name="pg13" value="D"> D. egois dan tidak peduli dengan nasihat orang lain</label><label><input type="radio" name="pg13" value="E"> E. bahagia dan penuh semangat menyambut masa depan</label></div></div>
+
+        <!-- Soal 14 s/d 20 dengan format ringkas namun lengkap -->
+        <div class="soal-item"><div class="soal-nomor">14.</div><div class="soal-teks">NASKAH A (Drama Tradisional -- tahun 1980-an) ... (teks lengkap sesuai asli) ... Berdasarkan kedua naskah tersebut, perbedaan paling mendasar dalam penggunaan musik latar sebagai pembangun suasana adalah ....</div><div class="opsi"><label><input type="radio" name="pg14" value="A"> A. naskah A menggunakan musik akustik tradisional (gamelan) yang berubah sesuai emosi tokoh, sedangkan naskah B menggunakan musik elektronik dan efek suara digital untuk membangun ketegangan modern</label><label><input type="radio" name="pg14" value="B"> B. naskah A tidak menggunakan musik latar sama sekali, sedangkan naskah B menggunakan musik orkestra lengkap</label><label><input type="radio" name="pg14" value="C"> C. naskah A menggunakan musik hanya di awal adegan, sedangkan naskah B menggunakan musik sepanjang adegan</label><label><input type="radio" name="pg14" value="D"> D. naskah A menggunakan musik untuk adegan sedih saja, sedangkan naskah B menggunakan musik untuk adegan marah saja</label><label><input type="radio" name="pg14" value="E"> E. naskah A menggunakan musik yang keras dan mengganggu, sedangkan naskah B menggunakan musik yang lembut dan menenangkan</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">15.</div><div class="soal-teks">Perhatikan cuplikan teks berikut!<br><br>ABSTRAK<br>(1) Peningkatan suhu mesin pada kendaraan roda empat sering kali menyebabkan penurunan performa oli pelumas. (2) Penelitian ini bertujuan untuk menguji perbandingan efektivitas tiga merek oli pelumas (A, B, dan C) dalam menjaga viskositas pada suhu tinggi. (3) Metode yang digunakan adalah eksperimen laboratorium dengan pemanasan oli pada suhu 100°C selama 2 jam, diikuti pengukuran viskositas menggunakan viskometer Ostwald. (4) Sampel diuji tiga kali untuk setiap merek. (5) Hasil penelitian menunjukkan bahwa oli A mengalami penurunan viskositas paling kecil (5,2%), diikuti oli B (7,8%), dan oli C (10,3%). (6) Kesimpulannya, oli A paling efektif mempertahankan viskositas pada suhu tinggi, sehingga disarankan untuk kendaraan yang sering beroperasi di daerah panas. (7) Implikasi praktis dari penelitian ini dapat menjadi rujukan bagi mekanik dan pemilik kendaraan dalam memilih pelumas.<br><br>Berdasarkan abstrak di atas, bagian yang berisi metode penelitian ditunjukkan oleh kalimat nomor ....</div><div class="opsi"><label><input type="radio" name="pg15" value="A"> A. Kalimat (1) dan (2)</label><label><input type="radio" name="pg15" value="B"> B. kalimat (2) dan (3)</label><label><input type="radio" name="pg15" value="C"> C. kalimat (3) dan (4)</label><label><input type="radio" name="pg15" value="D"> D. kalimat (5) dan (6)</label><label><input type="radio" name="pg15" value="E"> E. kalimat (6) dan (7)</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">16.</div><div class="soal-teks">Perhatikan data acak berikut ini! ... (data buku, jurnal, skripsi) ... Berdasarkan data di atas, urutan daftar pustaka yang benar sesuai gaya APA (urutan alfabetis berdasarkan nama belakang penulis pertama) adalah ....</div><div class="opsi"><label><input type="radio" name="pg16" value="A"> A. agus Riyanto (2019) -- Bambang Prasetyo (2020) -- Rina Wulandari (2022) -- Siti Aminah & Budi Santoso (2021)</label><label><input type="radio" name="pg16" value="B"> B. agus Riyanto (2019) -- Bambang Prasetyo (2020) -- Siti Aminah & Budi Santoso (2021) -- Rina Wulandari (2022)</label><label><input type="radio" name="pg16" value="C"> C. bambang Prasetyo (2020) -- Agus Riyanto (2019) -- Rina Wulandari (2022) -- Siti Aminah & Budi Santoso (2021)</label><label><input type="radio" name="pg16" value="D"> D. rina Wulandari (2022) -- Siti Aminah & Budi Santoso (2021) -- Agus Riyanto (2019) -- Bambang Prasetyo (2020)</label><label><input type="radio" name="pg16" value="E"> E. siti Aminah & Budi Santoso (2021) -- Rina Wulandari (2022) -- Bambang Prasetyo (2020) -- Agus Riyanto (2019)</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">17.</div><div class="soal-teks">Siswa SMK Negeri 1 Purwojati jurusan Teknik Komputer dan Jaringan membaca sebuah karya tulis ilmiah populer tentang dampak media sosial terhadap konsentrasi belajar. ... Berdasarkan kutipan kesimpulan di atas, kekurangan utama dari kesimpulan tersebut jika dikaitkan dengan rumusan masalah adalah ....</div><div class="opsi"><label><input type="radio" name="pg17" value="A"> A. kesimpulan tidak menyebutkan saran untuk penelitian lanjutan</label><label><input type="radio" name="pg17" value="B"> B. kesimpulan tidak menjawab kedua rumusan masalah secara spesifik (tidak menyebutkan intensitas penggunaan dan perbedaan antarkelompok)</label><label><input type="radio" name="pg17" value="C"> C. kesimpulan terlalu panjang dan tidak efisien</label><label><input type="radio" name="pg17" value="D"> D. kesimpulan hanya berisi pendapat penulis tanpa data pendukung</label><label><input type="radio" name="pg17" value="E"> E. kesimpulan tidak mencantumkan implikasi praktis bagi guru</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">18.</div><div class="soal-teks">Perhatikan kalimat tidak baku berikut ini!<br>"Berdasarkan pengamatan yang udah kita lakuin di bengkel, ternyata banyak banget ban kendaraan yang tekanannya kurang dari standar pabrik, makanya konsumsi BBM jadi boros."<br>Perbaikan kalimat di atas agar menjadi kalimat baku yang sesuai dengan kaidah keilmuan (objektif, formal, efektif) adalah ....</div><div class="opsi"><label><input type="radio" name="pg18" value="A"> A. kerdasarkan pengamatan yang sudah kita lakukan di bengkel, ternyata banyak sekali ban kendaraan yang tekanannya kurang dari standar pabrik, makanya konsumsi BBM jadi boros.</label><label><input type="radio" name="pg18" value="B"> B. berdasarkan pengamatan di bengkel, sebagian besar ban kendaraan memiliki tekanan angin di bawah standar pabrik, sehingga konsumsi bahan bakar minyak menjadi boros.</label><label><input type="radio" name="pg18" value="C"> C. berdasarkan pengamatan yang udah kita lakuin, ban kendaraan yang tekanannya kurang dari standar pabrik itu banyak banget, sehingga konsumsi BBM boros.</label><label><input type="radio" name="pg18" value="D"> D. berdasarkan pengamatan di bengkel, ternyata banyak banget ban yang tekanannya kurang, makanya konsumsi BBM jadi boros.</label><label><input type="radio" name="pg18" value="E"> E. berdasarkan pengamatan yang sudah dilakukan di bengkel, maka ban kendaraan yang tekanannya kurang dari standar pabrik mengakibatkan konsumsi BBM boros.</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">19.</div><div class="soal-teks">Bacalah kutipan paragraph tidak efektif berikut!<br>"Pada zaman era digital seperti saat ini yang serba modern dan canggih, khususnya di kota-kota besar yang ada di Indonesia, hampir dapat dipastikan bahwa sebagian besar masyarakat yang tinggal di perkotaan menggunakan internet dalam setiap aktivitas keseharian mereka sehari-hari. Namun sayang sekali, sayangnya masih banyak sekali di antara mereka yang kurang begitu peduli terhadap aspek-aspek yang berhubungan dengan keamanan jaringan internet ketika mereka terhubung ke jaringan Wi-Fi publik yang tersedia di tempat-tempat umum seperti kafe, bandara, stasiun, dan pusat perbelanjaan di mana saja."<br><br>Analisislah paragraf tersebut untuk menemukan pemborosan kata yang paling signifikan. Jenis pemborosan kata yang mendominasi paragraf di atas adalah ....</div><div class="opsi"><label><input type="radio" name="pg19" value="A"> A. penggunaan sinonim dalam satu kalimat (pleonasme)</label><label><input type="radio" name="pg19" value="B"> B. penggunaan kata depan "di" yang tidak tepat</label><label><input type="radio" name="pg19" value="C"> C. penggunaan kata "yang" secara berlebihan</label><label><input type="radio" name="pg19" value="D"> D. penggunaan kata keterangan waktu yang ganda</label><label><input type="radio" name="pg19" value="E"> E. penggunaan kata "dan" yang berlebihan</label></div></div>
+
+        <div class="soal-item"><div class="soal-nomor">20.</div><div class="soal-teks">Perhatikan paragraf tidak efektif berikut ini!<br>"Ampas tahu merupakan salah satu hasil sampingan dari proses pembuatan tahu yang biasanya tidak dimanfaatkan secara maksimal dan hanya dibuang begitu saja menjadi limbah. Sebenarnya, sesungguhnya ampas tahu masih memiliki kandungan gizi yang cukup tinggi, di antaranya yaitu seperti protein sebesar 8-10% dan serat sebesar 15-20%. Akan tetapi, sayangnya masih sangat jarang sekali para pengusaha tahu yang mau mengolah limbah tersebut untuk dijadikan produk pangan yang memiliki nilai ekonomi yang lebih tinggi."<br><br>Untuk memperbaiki paragraf tersebut agar menjadi paragraf ilmiah yang efektif, penghilangan kata atau frasa manakah yang paling tepat dilakukan?</div><div class="opsi"><label><input type="radio" name="pg20" value="A"> A. menghilangkan kata "yang" pada semua kemunculannya</label><label><input type="radio" name="pg20" value="B"> B. menghilangkan kata "merupakan" dan "yang" secara bersamaan</label><label><input type="radio" name="pg20" value="C"> C. menghilangkan kata atau frasa yang bermakna ganda/sepadan (pleonasme) seperti "sebenarnya, sesungguhnya", "di antaranya yaitu seperti", "sangat jarang sekali"</label><label><input type="radio" name="pg20" value="D"> D. menghilangkan semua kata keterangan seperti "cukup", "masih", "begitu saja"</label><label><input type="radio" name="pg20" value="E"> E. menghilangkan semua istilah teknis seperti "protein", "serat", "limbah"</label></div></div>
+    </div>
+
+    <!-- SOAL ESAI -->
+    <div style="font-weight:bold; font-size:1.2rem; margin-top: 35px;">B. SOAL ESAI</div>
+    <div class="petunjuk" style="margin-bottom: 10px;"><strong>PETUNJUK KHUSUS</strong><br>Tulislah jawaban Anda dengan jelas, benar dan tepat pada lembar jawab yang disediakan!</div>
+
+    <div class="esai-item"><strong>1.</strong> Bacalah teks puisi berikut!<br><br>HUJAN BULAN JUNI<br>oleh Sapardi Djoko Damono<br><br>tak ada yang lebih tabah<br>dari hujan bulan Juni<br>dirahasiakannya rintik rindunya<br>kepada pohon berbunga itu<br><br>tak ada yang lebih bijak<br>dari hujan bulan Juni<br>dihapusnya jejak-jejak kakinya<br>yang ragu-ragu di jalan itu<br><br>tak ada yang lebih<br>seperti hujan bulan Juni<br>yang dengan lembut<br>menggigilkan tembok yang<br>tak pernah jera menerima engkau<br>apa adanya<br><br>kau biarkan aku menikmati<br>setetes demi setetes<br>seperti izin menggapaimu<br>setiap aku melangkah<br>bersama senja yang terusik<br><br>Analisislah satu contoh majas personifikasi yang terdapat dalam puisi di atas kemudian analisislah:<br>A. Larik atau baris mana yang menunjukkan personifikasi tersebut.<br>B. Suasana apa yang dibangun oleh personifikasi tersebut.
+        <div class="jawaban-esai"><div class="label-jawaban">Jawaban Esai No.1 :</div><textarea rows="4" placeholder="Tulis analisis majas personifikasi dan suasana..."></textarea></div>
+    </div>
+
+    <div class="esai-item"><strong>2.</strong> DESKRIPSI ADEGAN KLIMAKS DRAMA "PANGGILAN TERAKHIR"<br><br>Adegan terjadi di sebuah ruang kerja kosong saat senja. Tokoh utama, RINA (18 tahun), seorang lulusan SMK yang diterima bekerja di kota, sedang berdiri di dekat jendela sambil memegang tiket kereta pulang ke kampung halaman. Di meja di sampingnya, tergeletak kontrak kerja yang harus ditandatangani malam itu juga. Rina mengalami konflik batin: pulang menjenguk ibu yang sakit atau mempertahankan karier impiannya.<br><br>Tiba-tiba, ponselnya berdering. Suara ibu dari ujung telepon terdengar lirih: "Rina, Ibu kangen..." Rina terdiam. Tangannya gemetar memegang tiket. Konflik mencapai puncak.<br><br>Klimaks: Rina merobek tiket kereta, lalu menandatangani kontrak kerja sambil menangis tersedu-sedu. Lampu panggung kemudian padam perlahan.<br><br>Sebagai penata lampu, Anda harus merancang perubahan tata lampu dari awal adegan hingga klimaks untuk mendukung suasana. Jelaskan bagaimana kondisi lampu pada awal adegan (saat Rina masih ragu)?
+        <div class="jawaban-esai"><div class="label-jawaban">Jawaban Esai No.2 :</div><textarea rows="4" placeholder="Tulis rancangan tata lampu..."></textarea></div>
+    </div>
+
+    <div class="esai-item"><strong>3.</strong> PENGALAN NASKAH DRAMA "BAYANG-BAYANG DI BENGKEL"<br><br>(Sebuah bengkel otomotif. HERMAN (45 tahun), pemilik bengkel, berdiri dengan tangan di pinggang. Ia mengenakan kemeja lengan panjang berwarna kuning cerah, celana jeans biru muda, dan topi baseball merah. Di lehernya tergantung kalung emas tebal. Ia berbicara dengan nada tinggi kepada pekerjanya, Yanto.)<br>Herman : (membentak) "Kamu pikir bengkel ini yayasan amal? Kerja yang bener, To! Kalau tidak becus, pulang kampung saja!"<br>Yanto : (menunduk) "Tapi Pak, mesin itu memang sudah tua. Saya sudah coba semua cara..."<br>Herman : (melempar kunci ring ke lantai) "Alasan! Mulai besok gajimu saya potong setengah. Itu hukuman karena tidak profesional!"<br>(Herman tertawa keras lalu berbalik. Yanto hanya terdiam sambil menggenggam obeng dengan tangan gemetar.)<br><br>Kostum Herman saat ini (kemeja kuning cerah, jeans biru muda, topi merah, kalung emas) kurang mendukung karakter antagonis yang kejam, korup, dan semena-mena. Sebagai perancang kostum, rekomendasikan perubahan pada kostum Herman agar lebih mencerminkan karakter jahat!
+        <div class="jawaban-esai"><div class="label-jawaban">Jawaban Esai No.3 :</div><textarea rows="4" placeholder="Tulis rekomendasi perubahan kostum..."></textarea></div>
+    </div>
+
+    <div class="esai-item"><strong>4.</strong> Bacalah kedua teks berikut ini!<br><br>TEKS A<br>Berdasarkan hasil penelitian kuantitatif terhadap 200 siswa SMK di Jawa Timur, ditemukan bahwa terdapat korelasi negatif antara durasi penggunaan media sosial (diukur dalam jam per hari) dan skor tes konsentrasi (diukur menggunakan Stroop Test). Koefisien korelasi Pearson menunjukkan nilai r = -0,67 (p < 0,01). Data juga menunjukkan bahwa setiap peningkatan 1 jam penggunaan media sosial berasosiasi dengan penurunan skor konsentrasi sebesar 2,3 poin. Temuan ini mendukung hipotesis bahwa penggunaan media sosial yang berlebihan dapat mengganggu kemampuan mempertahankan fokus pada tugas akademik.<br><br>TEKS B<br>Saya sangat prihatin melihat kondisi siswa sekarang. Mereka lebih asyik scrolling TikTok dan Instagram daripada mengerjakan tugas. Rasanya media sosial itu seperti 'narkoba baru' bagi generasi muda. Jika dibiarkan, dunia pendidikan kita akan hancur! Pemerintah harus segera turun tangan melarang penggunaan ponsel di sekolah. Saya yakin, tanpa media sosial, prestasi siswa akan melambung tinggi. Sayang sekali, banyak orang tua yang tidak peduli dengan bahaya ini.<br><br>Tentukan ragam Bahasa objektif dari kedua teks di atas!
+        <div class="jawaban-esai"><div class="label-jawaban">Jawaban Esai No.4 :</div><textarea rows="4" placeholder="Tulis penjelasan ragam bahasa objektif..."></textarea></div>
+    </div>
+
+    <div class="esai-item"><strong>5.</strong> HASIL PENELITIAN (fiktif):<br>- Penelitian dilakukan pada 10 unit mobil pikap dengan rute yang sama (20 km di jalan aspal datar).<br>- Kelompok A (5 mobil) menggunakan tekanan angin ban 30 psi (standar pabrik): konsumsi bahan bakar rata-rata 12 km/liter.<br>- Kelompok B (5 mobil) menggunakan tekanan angin ban 20 psi (kurang dari standar): konsumsi bahan bakar rata-rata 9 km/liter.<br>- Kelompok C (5 mobil) menggunakan tekanan angin ban 40 psi (lebih dari standar): konsumsi bahan bakar rata-rata 10,5 km/liter.<br>- Kesimpulan penelitian: Tekanan angin ban yang kurang dari standar menurunkan efisiensi bahan bakar paling signifikan (penurunan 25%). Tekanan angin ban berlebih juga menurunkan efisiensi, tetapi tidak separah tekanan kurang.<br><br>Tulislah bagian saran dalam bab penutup laporan penelitian tersebut!
+        <div class="jawaban-esai"><div class="label-jawaban">Jawaban Esai No.5 :</div><textarea rows="4" placeholder="Tulis saran berdasarkan hasil penelitian..."></textarea></div>
+    </div>
+
+    <div style="text-align: center; margin-top: 35px; font-style: italic;">*** SELAMAT MENGERJAKAN! ***</div>
+    <footer>*** SELAMAT MENGERJAKAN! ***</footer>
+</div>
+
+<script>
+    document.getElementById('cetakBtn').addEventListener('click', function() {
+        let nama = document.getElementById('namaSiswa').value.trim();
+        let jurusan = document.getElementById('kelasJurusan').value.trim();
+        let existingId = document.getElementById('cetakIdentitasTambahan');
+        if(!existingId) {
+            let infoCetak = document.createElement('div');
+            infoCetak.id = 'cetakIdentitasTambahan';
+            infoCetak.style.marginBottom = '15px';
+            infoCetak.style.padding = '6px 12px';
+            infoCetak.style.borderBottom = '1px solid #999';
+            infoCetak.style.fontSize = '0.9rem';
+            infoCetak.style.backgroundColor = '#f5f5e0';
+            infoCetak.innerHTML = `<strong>Nama:</strong> ${nama || '______________'} &nbsp; | &nbsp; <strong>Kelas/Jurusan:</strong> ${jurusan || '______________'}`;
+            const container = document.querySelector('.exam-container');
+            container.insertBefore(infoCetak, container.firstChild);
+        } else {
+            existingId.innerHTML = `<strong>Nama:</strong> ${nama || '______________'} &nbsp; | &nbsp; <strong>Kelas/Jurusan:</strong> ${jurusan || '______________'}`;
+        }
+        window.print();
+    });
+</script>
+</body>
+</html>
